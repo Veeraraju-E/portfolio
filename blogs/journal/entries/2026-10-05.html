@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>10/05/26</title>
+    <link rel="stylesheet" href="../journal.css">
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']]
+        }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  </head>
+  <body>
+    <p><a href="../index.html">Journal</a></p>
+
+    <h1><u>10/05/26</u></h1>
+    <p>More on jacobian-lens: there was a line of thinking to see if inserting ellipsis (...) to trascripts helps obtain more of models thoughts (by mimicking one's thinking process). While this did not directly help (stuff related to the act of thinking came up; welp), a more clean way is to wrap the content into a chat template w/ reasoning/thinking enabled (even for the dumb non-thinking models). I.e., wrapping the user content in [user] and adding a blank [think] block (filled with spaces or \n characters) can actually help obtain model's thoughts after finishing the sentence. As a naive example, if the model was asked to spit out a false fact (say, by virtue of its system prompt), the model thinks about <i>lying</i>/<i>deception</i> only after finishing its rollout; until this final position, none of the readouts ever suggest this behavior.</p>
+
+    <p>Also, Qwen3.5-9B has actual MLP-layer neurons that are monosemantic (:insert SAEs crying-in-corner meme). This is not just on any topic, but even includes those about chinese politics that the models tends to refuse (e.g., Tiananmen Square, Mao Long criticism, Uyghurs concentration camps, etc). It is a big deal because it just comes to show just how much effort was put into post-training to remove such concrete representations from these models (since most of them were never pre-trained from scratch). I can only imagine what would be the case for other models.</p>
+
+    <p>Refection (NYC-based) <a href="https://x.com/reflection_ai/status/2107186849370247235" target="_blank">released</a> a 501B, open-weight (!), reasoning model, <a href="https://reflection.ai/blog/introducing-beam" target="_blank">Beam</a> (with chart crimes ofc)... but no further comments till they actually release it; will write more about capabilities and their safety evals in the near future (end of month apparently).</p>
+
+    <p><a href="https://x.com/a16z/status/2107134980434563385" target="_blank">a16z's report on AI usage</a> is only more suggestive of an argument of mine that "research is the most capatilist thing ever" (assuming most of the usage is for coding, of which, research tasks share a good chunk; more spelt out, my thesis here is that though the pct. of users doing research tasks is less, an average user will spend more tokens on a single research task, almost 1-2 OOMs higher, even after all engineering optimizations).</p>
+  </body>
+</html>

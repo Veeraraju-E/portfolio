@@ -1,0 +1,15 @@
+body {
+  font-family: Menlo, Monaco, "SFMono-Regular", Consolas, monospace;
+  isolation: isolate;
+}
+
+/* Faint full-page background image, shared by every journal-format page. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("assets/bg.png") center / cover no-repeat;
+  opacity: 0.25;
+  pointer-events: none;
+}

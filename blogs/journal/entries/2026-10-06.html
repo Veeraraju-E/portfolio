@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>10/06/26</title>
+    <link rel="stylesheet" href="../journal.css">
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']]
+        }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  </head>
+  <body>
+    <p><a href="../index.html">Journal</a></p>
+
+    <h1><u>10/06/26</u></h1>
+    <p>Attention Sinks. A very cool discovery from han lab @ MIT, describing that the first few tokens possess tonnes of attending to, from the other tokens. They serve as useful indicators of how the model responds to inputs. There's much to study here; from the little I read, it is a side-effect of the softmax nature of weighting. So, naturally, I wonder what would happen to these in hybrid attention architectures or completely linear attention architectures, e.g., delta-net (way more common at the frontier today, esp qwen and kimi series).</p>
+  </body>
+</html>

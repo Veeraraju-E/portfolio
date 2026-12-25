@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>10/04/26</title>
+    <link rel="stylesheet" href="../journal.css">
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['\\(', '\\)']],
+          displayMath: [['\\[', '\\]']]
+        }
+      };
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  </head>
+  <body>
+    <p><a href="../index.html">Journal</a></p>
+
+    <h1><u>10/04/26</u></h1>
+
+    <p>Perhaps the only thing that kept me occupied today was planning my itinerary to attend the upcoming <a href="https://www.tech-week.com" target="_blank">tech-week</a>. My primary agenda is to get hold of researchers and engineers to talk to them about safety. Dan Jurafsky's <a href="https://docs.google.com/spreadsheets/d/1xy8HOYJOyWzFqnsmr06t-NcVoLKDuwqb1A1Es6iaY3I/edit?gid=2079807702#gid=2079807702" target="_blank">guide-to-SF</a> is a life saviour. (misc: <a href="https://x.com/chowtato/status/2106150883092521459" target="_blank">stuff-to-do-in-SF</a>)</p>
+
+    <p>Also, Waymo is <a href="https://careers.withwaymo.com/jobs/2027-summer-intern-phd-safety-research-human-behavior-analytics-mountain-view-california-united-states" target="_blank">hiring</a> interns solely for mech-interp of 3d vision models and self-driving systems. This is a good signal (if any was ever required), that interpretability is not a standalone toolkit of a sullen researcher, but a respectable quiver (of arrows) for solving problems. Epistimic status: While I hope that this trend continues (since it really is a dedicated field of its own), I fear the further uprise of slop interp papers getting into the pre-established scramble at prestigious conferences.</p>
+
+    <p>As for my research, it's quiet for now. Wrapping up 1/6th of my internship, there is still little concreteness in the overall direction. As a start, I'm using meta-models (e.g., <a href="https://transformer-circuits.pub/2026/workspace/index.html" target="_blank">jacobian-lens</a>) for constitution-driven (à la, "spec-driven", for you engineers) token-level classifiers, and this is sufficiently tricky to grapple with. While meta-models are representative of the models thoughts, their outputs tend to be dumb-enough to never actually, fundamentally, portray behavior. The two ends of my "thoughts see-saw" here are: (i) the extent of OOD generalizability is spectacular (and how white-box interp should proceed), yet (ii) the single-token constraint just doesn't give me true <i>nature</i> of the prompt. In all fairness, wielding the positives of (i) and circumventing (ii) is just a research (sub-)task, and I like this flexibility (but, there is that little greed, of wanting to extract more juice). <br> 
+    I know many of you readers would simply say, use the \(\S A.9\) (the extension to multi-token concepts), but here's the deal. If you look carefully at template-lens, <b>a)</b> you need to pre-define all the concepts that you are looking for (A\, for example, curated ~12700 of them) via actually curating the tokens (e.g., "prompt injection", "world war II"), which, as is easy to guess, is a pita (I have no clue of the target customers, or target behaviors, so this is <b>not</b> amortizable); and <b>b)</b> per-layer, it's \(O(K.d)\), where \(K\) is the num of concepts, against \(O(d^2)\) for jacobian-lens. Given that \(K=10.O(d)\) and fixed, template-lens is more expensive than jacobian-lens (every \(\mu\)-second counts) and non-generalizable (to unseen concepts). In light of latenxy, the standard oracle-lens is out of the picture.</p>
+    <!-- <h2>A plain entry</h2> -->
+    <!-- <p>Write with ordinary HTML: <strong>strong</strong>, <em>emphasis</em>, <a href="https://example.com">links</a>, lists, tables, images, and any other standard HTML elements.</p> -->
+
+    <!-- <h3>Research note</h3>
+    <p>Inline math: \( E = mc^2 \).</p>
+    <p>Display math:</p> 
+    \[
+      \int_a^b f(x)\,dx
+    \]-->
+
+    <!-- <h4>Heading level 4</h4>
+    <h5>Heading level 5</h5>
+    <h6>Heading level 6</h6> -->
+  </body>
+</html>
