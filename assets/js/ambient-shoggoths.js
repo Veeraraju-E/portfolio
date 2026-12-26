@@ -549,14 +549,15 @@
       }
 
       if (role === "terminal") {
-        // A small shell: training commands are typed out one key at a time,
-        // run, and scroll up into the history line.
+        // A small shell: an RL loop with alignment checks is typed out one
+        // key at a time, run, and scrolled up into the history line.
         const commands = [
-          "> model.train();",
-          "> loss.backward();",
-          "> optimizer.step();",
-          "> torch.save(ckpt);",
-          "> model.eval();",
+          "> env.reset();",
+          "> a = policy(obs);",
+          "> r = reward(s, a);",
+          "> ppo.update(traj);",
+          "> probe(scheming);",
+          "> red_team(agent);",
         ];
         const durations = commands.map((line) => line.length * 0.11 + 1.6);
         const cycle = durations.reduce((a, b) => a + b, 0);
