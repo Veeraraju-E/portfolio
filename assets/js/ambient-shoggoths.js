@@ -12,8 +12,8 @@
  *      cells. Darkness picks a family of glyphs of similar weight, and
  *      the family picks the ink, from deep rim to pale highlight.
  *   3. Eyes and props are real character art stamped on the lattice:
- *      (@) eyes, a chessboard with K and N on it, a page of words, a
- *      keyboard, a bar chart, a flask.
+ *      (@) eyes, a chessboard with K and N on it, a magnifying glass,
+ *      a terminal, a bar chart, a flask.
  *
  * Why it holds together in motion: the lattice never moves, rotates or
  * scales. Every cell owns one stable random number, so a cell that keeps
@@ -64,7 +64,6 @@
     mint: ["#1d3a2c", "#2c6349", "#4c9169", "#9cbd5c", "#d86f3a"],
     apricot: ["#4a2819", "#9b4a29", "#d27b3e", "#e6b052", "#2c6f88"],
     butter: ["#473812", "#876a1c", "#c39d2c", "#dcc353", "#a4432e"],
-    lilac: ["#2b2145", "#553f80", "#8868b2", "#c48db6", "#d88a3c"],
     blossom: ["#4a2430", "#8f4253", "#ca6e74", "#e9a48c", "#3c7b6f"],
     sky: ["#1b2b45", "#2e5079", "#4d86ae", "#84bbbf", "#df813c"],
     sage: ["#25331e", "#496337", "#7d944e", "#c0b757", "#9b496b"],
@@ -112,20 +111,6 @@
       delay: -8,
       gutter: 26,
       opacity: 0.98,
-    },
-    {
-      role: "reader",
-      color: "lilac",
-      seed: 71,
-      side: "left",
-      face: "away",
-      size: 176,
-      top: "4vh",
-      tilt: 8,
-      duration: 30,
-      delay: -18,
-      gutter: 34,
-      opacity: 0.94,
     },
     {
       role: "data",
@@ -505,11 +490,24 @@
 
       poses.forEach(({ spec, tip, host }, index) => {
         if (spec.eye) put(host.col, host.row, "@", 4);
-        if (spec.tip === "lens") {
-          put(tip.col - 1, tip.row - 1, ".-.", 0);
-          put(tip.col - 1, tip.row, "(0)", 0);
-          put(tip.col - 1, tip.row + 1, "`-'", 0);
-          put(tip.col, tip.row, "0", 4);
+        if (spec.tip === "magnifier") {
+          // A magnifying glass: the tentacle grips the handle, and the lens
+          // shows one enlarged term at a time, as if reading a paper closely.
+          const terms = ["QK^T", "grad", "loss", "attn", "ReLU", "W x"];
+          const term = terms[Math.floor(t / 2.2) % terms.length];
+          const left = tip.col + 1;
+          const top = tip.row - 7;
+          const inner = term.padStart(Math.ceil((7 + term.length) / 2)).padEnd(7);
+          put(left, top, " .-----. ", 0);
+          put(left, top + 1, "/\u00a4\u00a4\u00a4\u00a4\u00a4\u00a4\u00a4\\", 0);
+          put(left, top + 2, "|\u00a4\u00a4\u00a4\u00a4\u00a4\u00a4\u00a4|", 0);
+          put(left + 1, top + 2, inner.replace(/ /g, "\u00a4"), 4);
+          put(left, top + 3, "\\\u00a4\u00a4\u00a4\u00a4\u00a4\u00a4\u00a4/", 0);
+          put(left, top + 4, " '-----' ", 0);
+          put(left + 6, top + 1, "'", 1);
+          put(left, top + 5, "/", 0);
+          put(left - 1, top + 6, "/", 0);
+          put(left - 2, top + 7, "/", 0);
         } else if (spec.tip === "dot") {
           put(tip.col, tip.row, "*", 4);
         } else if (spec.tip === "drop") {
@@ -550,34 +548,40 @@
         });
       }
 
-      if (role === "reader") {
-        const left = anchor.col - 4;
-        const top = anchor.row - 3;
-        const lines = ["we find", "that it", "attends", "to each", "token. "];
-        const reading = Math.floor(t / 1.7) % lines.length;
-        put(left, top, ".-------.", 0);
-        lines.forEach((line, i) => {
-          put(left, top + 1 + i, "|", 0);
-          put(left + 1, top + 1 + i, line.replace(/ /g, "\u00a4"), i === reading ? 4 : 1);
-          put(left + 8, top + 1 + i, "|", 0);
-        });
-        put(left, top + 1 + lines.length, "'-------'", 0);
-      }
-
       if (role === "terminal") {
-        const left = anchor.col - 6;
-        const top = anchor.row - 2;
-        const keyRows = ["qwertyuiop", "asdfghjkl;"];
-        put(left, top, ".----------.", 0);
-        keyRows.forEach((line, i) => put(left, top + 1 + i, `|${line}|`, 1));
-        put(left, top + 3, "'----------'", 0);
-        const beat = Math.floor(t / 0.27);
-        const press = hash(beat * 7919 + character.seed);
-        if (press < 0.8) {
-          const r = hash(beat * 104729 + 3) < 0.5 ? 0 : 1;
-          const c = Math.floor(hash(beat * 1299709 + 11) * 10);
-          put(left + 1 + c, top + 1 + r, keyRows[r][c].toUpperCase(), 4);
+        // A small shell: training commands are typed out one key at a time,
+        // run, and scroll up into the history line.
+        const commands = [
+          "> model.train();",
+          "> loss.backward();",
+          "> optimizer.step();",
+          "> torch.save(ckpt);",
+          "> model.eval();",
+        ];
+        const durations = commands.map((line) => line.length * 0.11 + 1.6);
+        const cycle = durations.reduce((a, b) => a + b, 0);
+        let clock = t % cycle;
+        let index = 0;
+        while (clock >= durations[index]) {
+          clock -= durations[index];
+          index += 1;
         }
+        const line = commands[index];
+        const typed = line.slice(0, Math.min(line.length, 2 + Math.floor(clock / 0.11)));
+        const done = typed.length === line.length;
+        const cursor = Math.floor(t / 0.45) % 2 ? "_" : "\u00a4";
+        const width = 20;
+        const left = anchor.col - 11;
+        const top = anchor.row - 2;
+        const fill = (text) => text.padEnd(width).replace(/ /g, "\u00a4");
+        put(left, top, `.${"-".repeat(width)}.`, 0);
+        put(left, top + 1, "|", 0);
+        put(left + 1, top + 1, fill(commands[(index + commands.length - 1) % commands.length]), 1);
+        put(left + width + 1, top + 1, "|", 0);
+        put(left, top + 2, "|", 0);
+        put(left + 1, top + 2, fill(typed + (done ? "" : cursor)), 4);
+        put(left + width + 1, top + 2, "|", 0);
+        put(left, top + 3, `'${"-".repeat(width)}'`, 0);
       }
 
       if (role === "data") {
@@ -669,7 +673,6 @@
       rest: { rx: 52, ry: 38, cy: 158, lump: 0.2, count: 14, lobe: 110 },
       researcher: { rx: 38, ry: 46, cy: 150, lump: 0.16, count: 12, lobe: -30 },
       chess: { rx: 42, ry: 40, cy: 148, lump: 0.12, count: 12, lobe: 60 },
-      reader: { rx: 34, ry: 50, cy: 146, lump: 0.14, count: 12, lobe: -70 },
       terminal: { rx: 46, ry: 36, cy: 150, lump: 0.14, count: 12, lobe: 70 },
       data: { rx: 54, ry: 32, cy: 176, lump: 0.12, count: 12, lobe: 80 },
       lab: { rx: 40, ry: 44, cy: 146, lump: 0.18, count: 13, lobe: 30 },
@@ -735,9 +738,9 @@
           arm(rand, 190, 40, 9, -0.26, 0.75, 5, 7.2),
           arm(rand, 240, 30, 7, 0.34, 0.8, 4, 6),
           arm(rand, -140, 36, 8, -0.3, 0.75, 5, 6.8),
-          arm(rand, -24, 70, 4.6, 0.62, 1.45, 10, 4.6, { wave: 0.2, waves: 2, tip: "lens", spread: 4 }),
-          arm(rand, 8, 78, 4.2, -0.55, 1.5, 11, 5.2, { wave: 0.18, waves: 2, tip: "lens", spread: 4 }),
-          arm(rand, 36, 58, 4.8, 0.7, 1.35, 9, 4.4, { wave: 0.22, waves: 1, tip: "lens", spread: 4 }),
+          // Holds a magnifying glass up and scans with it.
+          arm(rand, -40, 44, 5.6, -0.06, 1.2, 7, 6.8, { wave: 0.14, waves: 1, tip: "magnifier", spread: 3 }),
+          arm(rand, 30, 46, 5, 0.4, 1.2, 8, 5, { wave: 0.2, waves: 2, spread: 4 }),
           arm(rand, -78, 48, 4.4, -0.48, 1.4, 8, 5.8, { wave: 0.2, waves: 2, eye: true, spread: 4 }),
         ],
       };
@@ -763,22 +766,6 @@
       };
     }
 
-    if (role === "reader") {
-      return {
-        eyes: ["L", "M", "M", "S", "S"],
-        prop: { kind: "paper", angle: 34, distance: 76 },
-        tentacles: [
-          arm(rand, -110, 32, 7, 0.3, 0.8, 4, 6.5, wiggle),
-          arm(rand, 150, 36, 8, -0.24, 0.75, 4, 7),
-          arm(rand, 210, 30, 7, 0.32, 0.8, 4, 6.2),
-          arm(rand, -160, 34, 7, -0.28, 0.78, 4, 6.8),
-          arm(rand, 18, 52, 16, 0.1, 0.28, 2.5, 7.6, { ...still, joinAngle: 8, depth: 0.88 }),
-          arm(rand, 50, 50, 15, -0.1, 0.26, 2.5, 8.2, { ...still, joinAngle: 58, depth: 0.88 }),
-          arm(rand, -4, 64, 4.4, 0.88, 1.35, 7, 5.5, { wave: 0.18, waves: 1, eye: true, spread: 3 }),
-        ],
-      };
-    }
-
     if (role === "terminal") {
       const fingers = [26, 40, 54, 68, 82].map((joinAngle, i) => arm(rand, 58, 40, 7.2, i % 2 ? 0.1 : -0.08, 0.38, 7, 2.3 + i * 0.35, {
         ...still,
@@ -787,7 +774,7 @@
       }));
       return {
         eyes: ["L", "M", "M", "S", "S"],
-        prop: { kind: "keyboard", angle: 58, distance: 82 },
+        prop: { kind: "terminal", angle: 58, distance: 82 },
         tentacles: [
           arm(rand, -120, 32, 8, 0.26, 0.78, 5, 6.4, wiggle),
           arm(rand, 150, 34, 8, -0.22, 0.76, 4, 6.8),
