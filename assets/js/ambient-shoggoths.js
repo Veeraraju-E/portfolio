@@ -493,7 +493,7 @@
         if (spec.tip === "magnifier") {
           // A magnifying glass: the tentacle grips the handle, and the lens
           // shows one enlarged term at a time, as if reading a paper closely.
-          const terms = ["QK^T", "grad", "loss", "attn", "ReLU", "W x"];
+          const terms = ["deceive", "scheme", "sandbag", "proxy", "hack", "mesa", "evade", "probe"];
           const term = terms[Math.floor(t / 2.2) % terms.length];
           const left = tip.col + 1;
           const top = tip.row - 7;
